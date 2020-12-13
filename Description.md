@@ -22,7 +22,8 @@ Also the plugin must implement bootstrap modal.
 
 
 
-$(_selector).modalFormify(options);
+`$(_selector).modalFormify(options);`
+
 Provide Public Access to Default Plugin Settings
 
 example : 
@@ -39,26 +40,26 @@ $.fn.modalFormify= function( options ) {
 
 // Plugin defaults – added as a property on our plugin function.
 
-`var default = $.fn.modalFormify.defaults = {`
-    `option : {},`
-    `fieldOption : {}`
-`};`
+var default = $.fn.modalFormify.defaults = {
+    option : {},
+    fieldOption : {}
+};
 
 Determine the default object property and value for the use of our plugin
 
 example :
 
-`var pluginDefOption = default.option = {`
-    `// file path to the ajax url`
-    `ajax: "/path/to/ajax-api"`
-    `// or object`
-    `"ajax": {`
-        `"url": "data.json",`
-        `"type": "POST",`
-        `"data": function ( d ) {`
-            `return $.extend( {}, d, {`
-                `"extra_search": $('#extra').val()`
-            `} );`
-        `}`
-    `}`
-`};`
+var pluginDefOption = default.option = {
+  // file path to the ajax url
+    ajax: "/path/to/ajax-api"
+    // or object
+    "ajax": {
+        "url": "data.json",
+        "type": "POST",
+        "data": function ( d ) {
+            return $.extend( {}, d, {
+                "extra_search": $('#extra').val()
+            });
+        }
+    }
+};
